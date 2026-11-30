@@ -1403,7 +1403,7 @@ function render(){
   document.body.classList.toggle("subpage", state.view==="video" || state.view==="gallery" || state.view==="activewear" || state.view==="supplements");
   if (state.view==="shop") renderShop();
   if (state.view==="videos") renderSets($("#view-videos"), VIDEOS.map(v => ({col:v.col, title:v.title, yt:v.yt, slug:v.slug, extras:v.extras, extrasLast:v.extrasLast, video:true, url: v.yt ? "https://www.youtube.com/watch?v="+v.yt : CHANNEL})));
-  if (state.view==="videos" && (!state.q || norm(ACTIVEWEAR.title+" gym clothes brands").includes(norm(state.q)))) ($("#view-videos .set") || $("#view-videos")).insertAdjacentHTML($("#view-videos .set") ? "afterend" : "afterbegin",
+  if (state.view==="videos" && (!state.q || norm(ACTIVEWEAR.title+" gym clothes brands").includes(norm(state.q)))) (($("#view-videos [data-ctx='video:9106698']")||{closest:()=>null}).closest(".set") || $("#view-videos")).insertAdjacentHTML($("#view-videos [data-ctx='video:9106698']") ? "beforebegin" : "afterbegin",
     `<article class="set"><a class="vthumb" href="#${ACTIVEWEAR.slug}" aria-label="shop ${esc(ACTIVEWEAR.title)}"><img src="https://i.ytimg.com/vi/${ACTIVEWEAR.yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></a>
       <div style="min-width:0"><h3><a href="#${ACTIVEWEAR.slug}">${esc(ACTIVEWEAR.title)}</a></h3>
       <div class="when">my top picks + ${ACTIVEWEAR.brands.length} brands · <a href="#${ACTIVEWEAR.slug}">shop this video →</a> · <a href="${esc(ACTIVEWEAR.youtube)}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
